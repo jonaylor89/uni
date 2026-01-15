@@ -1,0 +1,10 @@
+
+*.tgz
+*.o
+
+.DS_Store
+
+server
+client
+
+TEST.txt

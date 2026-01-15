@@ -1,0 +1,65 @@
+
+#####################################################################
+#
+# DATADIR: The directory where the input images are location
+# OUTPUTDIR: The directory where the output images and plots should be stored
+# DATASET_OUT_FILE: The filename for the preprocessed dataset
+#
+# **Important Note**
+# --------------------
+# If the program is being run using a docker container, these directories
+# need to be linked to the container using 'volumes'
+#
+# (i.e. -v $HOME/Repos/CMSC630_Project_2/datasets:/app/datasets)
+#
+#####################################################################
+DATA_DIR = "datasets/Cancerous_cell_smears"
+
+FILE_EXTENSION = ".BMP"
+
+OUTPUT_DIR = "datasets/output/"
+
+DATASET_OUT_FILE = "dataset.csv" # will be joined to OUTPUT_DIR
+
+#################################################
+#
+# COLOR_CHANNEL:
+#
+# The color channel to select from the image
+# Possible values are "red", "blue", and "green"
+#
+#################################################
+COLOR_CHANNEL = "red"
+
+# Number of folds for cross validation
+N_FOLDS = 10
+
+# The number of process workers in the process pool for work on batches
+NUM_OF_PROCESSES = 10
+
+#############################################################
+#
+# OPENING_WINDOW:
+#
+# The size of the window for performing erosion and dilation
+#
+# A higher value, the bigger the objects will have to be to 
+# survived being eroded and dilated
+# WARNING: Any values above 1 are super slow!
+#
+# Must be greater than 1
+#
+#############################################################
+OPENING_WINDOW = 1
+
+###############################################################
+#
+# UPPER_BOUND_K:
+# 
+# The upper bound for the value of k for testing the knn
+# The range of tested values of k is 1 ..< UPPER_BOUND_K
+#
+# Must be greater than one
+#
+################################################################
+UPPER_BOUND_K = 5

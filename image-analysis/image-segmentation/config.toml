@@ -1,0 +1,42 @@
+
+#####################################################################
+#
+# DATADIR: The directory where the input images are location
+# OUTPUTDIR: The directory where the output images and plots should be stored
+#
+# **Important Note**
+# --------------------
+# If the program is being run using a docker container, these directories
+# need to be linked to the container using volumes
+#
+# (i.e. -v $HOME/Repos/CMSC630_Project_2/datasets:/app/datasets)
+#
+#####################################################################
+DATA_DIR = "dataset/input"
+OUTPUT_DIR = "dataset/output/"
+FILE_EXTENSION = ".jpg"
+
+# The number of process workers in the process pool for work on batches
+NUM_OF_PROCESSES = 10
+
+#################################################
+#
+# GRAYSCALE_METHOD:
+#
+# The method to use for converting RGB images to grayscale
+# Possible values are "channel" and "luminance"
+# - "channel": Uses a single color channel (specified by COLOR_CHANNEL)
+# - "luminance": Uses traditional luminance formula (0.299*R + 0.587*G + 0.114*B)
+#
+#################################################
+GRAYSCALE_METHOD = "luminance"
+
+#################################################
+#
+# COLOR_CHANNEL:
+#
+# The color channel to select from the image when using "channel" method
+# Possible values are "red", "blue", and "green"
+#
+#################################################
+COLOR_CHANNEL = "blue"

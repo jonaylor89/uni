@@ -1,0 +1,10 @@
+Name: CPU
+Memory: 45
+CALC 5
+CALC 10
+IO 30
+CALC 2
+IO 45
+CALC 7
+CALC 5
+IO 20

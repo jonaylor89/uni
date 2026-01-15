@@ -1,0 +1,9 @@
+Name: FORK
+Memory: 80
+CALC 1
+IO 90
+FORK
+CALC 15
+CALC 3
+CALC 2
+CALC 4

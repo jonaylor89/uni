@@ -1,0 +1,5 @@
+package assignments
+
+class InputDomainModeling {
+
+}

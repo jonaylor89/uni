@@ -1,0 +1,210 @@
+#!/usr/bin/env bash
+
+#########################################
+# $1 should be the call type
+#########################################
+
+function check_exit {
+	#####################################################
+	# If user types `:q` at any point the program exits
+	#####################################################
+    if [[ $1 = ":q" ]]
+    then
+        exit
+    fi
+}
+
+function print_options {
+	##########################################
+	# Options for archiving
+	##########################################
+    printf "Start your options:\n"
+    printf "\tv - show the progress of archiving\n"
+    printf "\tz - use bzip2\n"
+    printf "\tg - use gzip\n"
+}
+
+function archive {
+	#########################
+	# Show user their options
+	#########################
+	print_options
+
+	###################################
+	# Prompt for their selected options
+	###################################
+    read -p "vartar options> " options
+
+	# Always check output for if they wanna quit
+	# (They could be scared and wanna leave)
+	# We're not here to scare people are we, we're here to
+	# make them feel good
+	# Stay happy buddy :)
+    check_exit $options
+
+	#################################################
+	# Prompt for the directory containing the goods
+	#################################################
+    printf "Input the directory containing the source files. \"*\" for the current directory\n"
+    read -p "vartar directory> "  outdir
+    check_exit $outdir
+
+	#####################################################################################
+	# Who's idea was it to have the star be the current directory for this project?
+	# That's so dumb
+	# It's asking for trouble and that's unnecessary
+	#####################################################################################
+    if [[ $outdir != "*" ]]
+    then
+		###################################################################
+		# I could've just appended the output directory to every file
+		# but that seemed like a lot of work so I'm just changing into
+		# the directory of the files
+		###################################################################
+    	cd $outdir
+    fi
+
+	#####################################################################################
+	# Who's idea was it to have the star be the current directory for this project?
+	# That's so dumb
+	# It's asking for trouble and that's unnecessary
+	#####################################################################################
+    if [[ $outdir != "*" ]]
+    then
+		###################################################################
+		# I could've just appended the output directory to every file
+		# but that seemed like a lot of work so I'm just changing into
+		# the directory of the files
+		###################################################################
+    	cd $outdir
+    fi
+
+	########################################################
+	# The variable all of the files will be concatenated to
+	########################################################
+    files=""
+
+	############################################################################
+	# I can't remember if bash has do-while loops and I'm on a plane so no wifi
+	# I could be a good linux boy and find it on the man pages or I can just
+	# Add an inital prompt for the first file before the while loop
+	############################################################################
+    read -p "vcutar file> " file
+    check_exit $file
+
+    while [[ file != ":a" ]]
+    do
+		########################################################
+		# prompt for a file to archive
+		########################################################
+        read -p "vartar file> " file
+        check_exit $file
+
+		########################################################
+		# Prepend the new file to the string of file names
+		#######################################################
+		files="$file $files"
+
+    done
+
+	##################################################
+	# Prompt for the archive filename
+	#################################################
+    read -p "vartar archive> " outfile
+
+    check_exit $outfile
+
+	######################################################################
+	# The lovely logic for determining EXACTLY what tar options to choose
+	######################################################################
+	if [[ "v" in $options ]]  # Verbose
+	then
+		if [[ "z" in $options ]] # gzip
+		then
+    		tar -cvzf $outfile $files
+		elif [[ "j" in $options ]]  # bzip2
+		then
+			tar -cvjf $outfile $files
+		else
+			tar -cvf $files
+		fi
+	else # Not verbose
+		if [[ "g" in $options ]] # gzip
+		then
+    		tar -czf $outfile $files
+		elif [[ "z" in $options ]] # bzip2
+		then
+			tar -czf $outfile $files
+		else
+			tar -cf $outfile $files
+		fi
+	fi
+
+}
+
+function extract {
+
+	############################################################
+	# Prompt for archive to extract
+	############################################################
+    printf "Input the name of the archive to be extracted.\n"
+    read -p "vcutar archive> " outfile
+    check_exit $outfile
+
+	##############################################################
+	# Prompt for where to extract to
+	##############################################################
+    printf "Input the directory to extract to (* if current directory)."
+    read -p "vcutar direectory> " outdir
+    check_exit $outdir
+
+	# The magic
+    tar -x $outfile $outdir
+
+}
+
+function view {
+
+	###########################################
+	# Prompt the user for the archive to view
+i	###########################################
+    read -p "vartar archive> " file
+    check_exit $file
+
+	################
+	# List contents
+	################
+    tar -vt file
+
+}
+
+##############################################################
+# START OF SCRIPT
+##############################################################
+
+
+###########################################################################
+# Check the call type (command line argument) and run appropriate function
+###########################################################################
+case "$1" in
+	# Create new archive
+    "archive")
+        archive
+        ;;
+	# Extract archive
+    "extract")
+        extract
+        ;;
+	# View contents of archive
+    "view")
+        view
+        ;;
+	# Unknown option
+    "*")
+    	printf "Get yeeted\n"
+        ;;
+esac
+
+###############################################
+# END OF SCRIPT
+###############################################
